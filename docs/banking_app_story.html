@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  body { font-family: Arial, sans-serif; margin: 40px; color: #1a1a2e; line-height: 1.6; }
+  h1 { color: #0052cc; border-bottom: 2px solid #0052cc; padding-bottom: 8px; }
+  h2 { color: #0052cc; margin-top: 28px; }
+  h3 { color: #333; }
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; }
+  th { background: #0052cc; color: white; padding: 10px; text-align: left; }
+  td { padding: 9px 10px; border-bottom: 1px solid #ddd; }
+  tr:nth-child(even) { background: #f4f5f7; }
+  .story-box { background: #f4f5f7; border-left: 4px solid #0052cc; padding: 14px 18px; border-radius: 4px; margin: 16px 0; }
+  .ac-item { margin: 6px 0; padding-left: 16px; }
+  footer { margin-top: 40px; font-size: 11px; color: #888; border-top: 1px solid #ddd; padding-top: 10px; }
+</style>
+</head>
+<body>
+<h1>BrowserStack Bank - React Native App</h1>
+<p><strong>Project:</strong> Test Management Demo (TMD) | <strong>Type:</strong> Story | <strong>Reporter:</strong> Yash Chavan</p>
+<h2>Story: Core Banking Mobile App - End-to-End User Journey</h2>
+<div class="story-box">
+  <strong>As a</strong> registered bank customer,<br>
+  <strong>I want to</strong> securely sign up, authenticate, view my balance, transfer funds, and manage my account via the BrowserStack Bank mobile app,<br>
+  <strong>So that</strong> I can perform everyday banking tasks conveniently and securely from my mobile device.
+</div>
+<h2>Feature Overview</h2>
+<table>
+  <tr><th>Module</th><th>Description</th><th>Priority</th></tr>
+  <tr><td>Authentication</td><td>Sign up with email/password, OTP verification, biometric (Face ID / Fingerprint), liveness check</td><td>High</td></tr>
+  <tr><td>KYC / Identity</td><td>Document upload (file picker), camera-based liveness video capture</td><td>High</td></tr>
+  <tr><td>Home Dashboard</td><td>Balance card (passcode-protected), recent transactions, QR scanner, IP geolocation badge</td><td>High</td></tr>
+  <tr><td>Transfers and Payments</td><td>Send money to recipients, Stripe card payments, quick-amount shortcuts, transaction auth modal</td><td>High</td></tr>
+  <tr><td>Transaction History</td><td>Filterable list (All / Credit / Debit / Transfer / Payment) with category icons</td><td>Medium</td></tr>
+  <tr><td>Profile and Settings</td><td>Edit profile, Green Mode theme toggle, delete account, verification checklist</td><td>Medium</td></tr>
+  <tr><td>Cards</td><td>View and manage virtual/physical cards</td><td>Medium</td></tr>
+  <tr><td>Currency Converter</td><td>Real-time currency conversion using IP-detected locale</td><td>Low</td></tr>
+  <tr><td>AI Chat</td><td>In-app banking assistant chat</td><td>Low</td></tr>
+  <tr><td>Admin Panel</td><td>User management, transaction oversight, feature controls</td><td>Medium</td></tr>
+</table>
+<h2>Acceptance Criteria</h2>
+<h3>Authentication</h3>
+<div class="ac-item">User can sign up with full name, email, and password; OTP is sent and validated via backend.</div>
+<div class="ac-item">User can log in with email/password and is redirected to the home dashboard on success.</div>
+<div class="ac-item">Biometric (Face ID / Fingerprint) setup is offered as an optional step during sign-up.</div>
+<div class="ac-item">Liveness check (camera video capture) is completed before account activation when enabled.</div>
+<div class="ac-item">Invalid credentials show a clear error message; account is not created on validation failure.</div>
+<h3>Home Dashboard</h3>
+<div class="ac-item">Balance is hidden by default and revealed only after passcode/biometric confirmation (once per session).</div>
+<div class="ac-item">Recent transactions (last 4) are displayed with amount, category icon, and date.</div>
+<div class="ac-item">QR scanner opens a modal; scanned result is displayed to the user.</div>
+<div class="ac-item">Location badge shows city/country detected via IP geolocation.</div>
+<h3>Transfers and Payments</h3>
+<div class="ac-item">User can select a recipient from the list and enter an amount to send.</div>
+<div class="ac-item">Quick-amount buttons (50, 100, 250, 500) pre-fill the amount field.</div>
+<div class="ac-item">Transaction auth modal (biometric or PIN) is shown before confirming a transfer.</div>
+<div class="ac-item">Stripe payment sheet is presented for card-based payments; success/failure is handled gracefully.</div>
+<div class="ac-item">Balance is updated in real time after a successful transfer.</div>
+<h3>Transaction History</h3>
+<div class="ac-item">All transactions are listed with filter tabs: All, Credit, Debit, Transfer, Payment.</div>
+<div class="ac-item">Selecting a filter shows only matching transactions; All resets the view.</div>
+<h3>Profile</h3>
+<div class="ac-item">User can update their display name and profile details.</div>
+<div class="ac-item">Green Mode theme toggle persists across sessions.</div>
+<div class="ac-item">Delete account action requires confirmation and clears local session data.</div>
+<h2>Technical Stack</h2>
+<table>
+  <tr><th>Layer</th><th>Technology</th></tr>
+  <tr><td>Framework</td><td>React Native (Expo, file-based routing via expo-router)</td></tr>
+  <tr><td>State Management</td><td>Custom stores (AuthStore, BankStore, ThemeStore)</td></tr>
+  <tr><td>Backend API</td><td>Node.js / Express hosted on Render</td></tr>
+  <tr><td>Payments</td><td>Stripe React Native SDK</td></tr>
+  <tr><td>Biometrics</td><td>expo-local-authentication</td></tr>
+  <tr><td>Camera / Media</td><td>expo-camera, expo-image-picker</td></tr>
+  <tr><td>Push Notifications</td><td>Firebase</td></tr>
+  <tr><td>Database</td><td>Neon (PostgreSQL serverless)</td></tr>
+  <tr><td>CI / Testing</td><td>BrowserStack App Automate</td></tr>
+</table>
+<h2>Out of Scope</h2>
+<ul>
+  <li>Web / browser version of the app</li>
+  <li>Multi-currency account creation</li>
+  <li>Loan / credit product flows</li>
+  <li>Third-party bank integrations (Open Banking)</li>
+</ul>
+<h2>Definition of Done</h2>
+<ul>
+  <li>All acceptance criteria pass on Android (Samsung Galaxy S24) and iOS (iPhone 15) via BrowserStack.</li>
+  <li>No P1/P2 bugs open against this story.</li>
+  <li>Automated smoke tests cover auth, balance reveal, and transfer flows.</li>
+  <li>Code reviewed and merged to main.</li>
+</ul>
+<footer>Generated for TMD Jira Project | BrowserStack Bank Demo App | React Native / Expo | Yash Chavan</footer>
+</body>
+</html>
